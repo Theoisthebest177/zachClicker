@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Person Clicker</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#222;
+    color:white;
+}
+
+#person{
+    width:200px;
+    cursor:pointer;
+    transition:0.1s;
+}
+
+#person:active{
+    transform:scale(0.95);
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    font-size:16px;
+}
+
+.shop{
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Person Clicker</h1>
+
+<h2 id="score">0 Clicks</h2>
+
+<img id="person" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg">
+
+<div class="shop">
+
+<h3>Shop</h3>
+
+<button onclick="buyAuto()">Buy Auto Clicker (Cost: <span id="autoCost">50</span>)</button>
+<br>
+
+<button onclick="buyUpgrade()">Upgrade Click Power (Cost: <span id="upgradeCost">100</span>)</button>
+
+</div>
+
+<h3>Stats</h3>
+
+<p>Click Power: <span id="power">1</span></p>
+<p>Auto Clickers: <span id="autos">0</span></p>
+
+<script>
+
+let score = 0
+let clickPower = 1
+let autoClickers = 0
+
+let autoCost = 50
+let upgradeCost = 100
+
+const person = document.getElementById("person")
+
+person.onclick = function(){
+    score += clickPower
+    update()
+}
+
+function buyAuto(){
+
+    if(score >= autoCost){
+
+        score -= autoCost
+        autoClickers++
+
+        autoCost = Math.floor(autoCost * 1.5)
+
+        update()
+    }
+
+}
+
+function buyUpgrade(){
+
+    if(score >= upgradeCost){
+
+        score -= upgradeCost
+        clickPower++
+
+        upgradeCost = Math.floor(upgradeCost * 2)
+
+        update()
+    }
+
+}
+
+function autoClick(){
+
+    score += autoClickers
+    update()
+
+}
+
+setInterval(autoClick,1000)
+
+function update(){
+
+    document.getElementById("score").innerText = score + " Clicks"
+    document.getElementById("power").innerText = clickPower
+    document.getElementById("autos").innerText = autoClickers
+    document.getElementById("autoCost").innerText = autoCost
+    document.getElementById("upgradeCost").innerText = upgradeCost
+
+    save()
+
+}
+
+function save(){
+
+    localStorage.setItem("score",score)
+    localStorage.setItem("clickPower",clickPower)
+    localStorage.setItem("autoClickers",autoClickers)
+    localStorage.setItem("autoCost",autoCost)
+    localStorage.setItem("upgradeCost",upgradeCost)
+
+}
+
+function load(){
+
+    if(localStorage.getItem("score")){
+
+        score = parseInt(localStorage.getItem("score"))
+        clickPower = parseInt(localStorage.getItem("clickPower"))
+        autoClickers = parseInt(localStorage.getItem("autoClickers"))
+        autoCost = parseInt(localStorage.getItem("autoCost"))
+        upgradeCost = parseInt(localStorage.getItem("upgradeCost"))
+
+    }
+
+}
+
+load()
+update()
+
+</script>
+
+</body>
+</html>
